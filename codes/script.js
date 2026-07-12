@@ -119,3 +119,69 @@ if(menuToggle){
         navLinks.classList.toggle("active");
     });
 }
+// ==============================
+// GALLERY IMAGE LIGHTBOX
+// ==============================
+
+const galleryImages = document.querySelectorAll(".gallery-item img");
+const imageLightbox = document.getElementById("image-lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxClose = document.querySelector(".lightbox-close");
+
+if (imageLightbox && lightboxImage && lightboxClose) {
+
+    galleryImages.forEach((image) => {
+
+        image.addEventListener("click", () => {
+
+            lightboxImage.src = image.src;
+
+            lightboxImage.alt = image.alt;
+
+            imageLightbox.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+
+        });
+
+    });
+
+
+    lightboxClose.addEventListener("click", () => {
+
+        closeLightbox();
+
+    });
+
+
+    imageLightbox.addEventListener("click", (event) => {
+
+        if (event.target === imageLightbox) {
+
+            closeLightbox();
+
+        }
+
+    });
+
+
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape") {
+
+            closeLightbox();
+
+        }
+
+    });
+
+
+    function closeLightbox() {
+
+        imageLightbox.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+    }
+
+}
